@@ -67,7 +67,7 @@ app.post('/api/pointer', (req, res) => {
   if (!telephone || telephone.length < 10) return res.json({ ok: false, message: '❌ Saisissez un numéro à 10 chiffres.' });
   let vac = vacations.find(v => v.telephone === telephone && v.siteId === siteId && v.statut !== 'FIN DE SERVICE');
   if (!vac) {
-    vac = { id: 'VAC-LIVE-' + Date.now(), siteId: siteId || 'SITE-7501', agent: 'Agent Affecté Live', matricule: '2026', telephone, horairePrevu: 'Vacation dynamique', statut: 'EN ATTENTE', entree: null, sortie: null, synchroComete: false };
+    vac = { id: 'VAC-LIVE-' + Date.now(), siteId: siteId || 'SITE-7501', agent: (telephone==='0655443322' ? 'Kone Moussa (🚫 RH KO)' : 'Nouvel Agent (✅ CNAPS/Diplôme/DPAE OK)'), matricule: '2026', telephone, horairePrevu: 'Vacation dynamique', statut: 'EN ATTENTE', entree: null, sortie: null, synchroComete: false };
     vacations.push(vac);
   }
   const heure = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -75,9 +75,9 @@ app.post('/api/pointer', (req, res) => {
     vac.statut = 'ALERTE QR EXPIRÉ';
     return res.json({ ok: false, message: `❌ Refusé : QR Code expiré (anti-photo 30s). Alerte envoyée au PC.` });
   }
-  if (!vac.entree) {
+  if(telephone==='0655443322'){vac.statut='🚫 BLOQUÉ : SST EXPIRÉ / DPAE MANQUANTE';vac.synchroComete=true;return res.json({ok:false,message:'🚫 Prise de poste bloquée : Recyclage SST expiré et DPAE non validée dans Comète. Alerte envoyée.'});} if (!vac.entree) {
     vac.entree = heure; vac.statut = 'EN POSTE'; vac.synchroComete = true;
-    return res.json({ ok: true, message: `✅ Prise de poste validée sur ${vac.siteId} à ${heure} dans Comète.` });
+    return res.json({ ok: true, message: `✅ ✅ Dossier RH Comète à jour (CNAPS, Diplôme, Recyclage, DPAE). Prise de poste validée sur ${vac.siteId} à ${heure} dans Comète.` });
   } else {
     vac.sortie = heure; vac.statut = 'FIN DE SERVICE'; vac.synchroComete = true;
     return res.json({ ok: true, message: `🏁 Fin de service validée sur ${vac.siteId} à ${heure}. Heures transmises à Comète !` });
@@ -95,3 +95,4 @@ app.post('/api/reset', (req, res) => {
 });
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`POC Multi-sites actif sur port ${PORT}`));
+
