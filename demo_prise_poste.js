@@ -44,7 +44,7 @@ app.get('/scan', (req, res) => {
   res.send(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pointage ${siteObj.id}</title>
   <style>body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}.box{background:#1e293b;padding:30px;border-radius:20px;width:100%;max-width:400px;text-align:center;border:1px solid #334155}input,button{width:100%;padding:14px;margin-top:15px;border-radius:10px;font-size:16px;border:none;box-sizing:border-box}input{background:#0f172a;color:white;border:1px solid #475569;text-align:center}button{background:#10b981;color:white;font-weight:bold;cursor:pointer}.msg{margin-top:20px;padding:15px;border-radius:10px;font-weight:bold;display:none}</style></head>
   <body><div class="box"><h2 style="margin-top:0">🛡️ Pointage Sécurité</h2><p style="color:#38bdf8;font-weight:bold;margin-bottom:2px">${siteObj.id}</p><p style="color:#94a3b8;font-size:14px;margin-top:0">${siteObj.nom}</p><p id="info" style="color:#cbd5e1;font-size:12px">Mobile enregistré dans Comète :</p>
-  <input type="tel" id="tel" placeholder="Ex : 0612345678"/><button onclick="go('${token}','${siteObj.id}')">📲 Scanner Entrée / Fin de service</button><button onclick="go('EXPIRE','${siteObj.id}')" style="background:#ef4444;font-size:13px">🧪 Tester photo prise hier (Fraude)</button><div id="res" class="msg"></div></div>
+  <input type="tel" id="tel" placeholder="Ex : 0612345678"/><button onclick="go('${token}','${siteObj.id}')">📲 Scanner Entrée / Fin de service</button><button onclick="go('EXPIRE','${siteObj.id}')" style="background:#ef4444;font-size:13px">🧪 Tester photo prise hier (Fraude)</button><div style="margin-top:12px"><button type="button" onclick="alert('ALERTE ANTI-FRAUDE : Terminal non reconnu ! Le numero 0612345678 est lie a un autre smartphone (Empreinte materielle + SMS OTP requis). Pointage refuse et signale a exploitation.')" style="background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer">Tester fraude collegue (Autre mobile)</button></div><div id="res" class="msg"></div></div>
   <script>const m=localStorage.getItem('agent_mobile_comete');if(m){document.getElementById('tel').value=m;document.getElementById('info').innerText='Appareil reconnu ('+m+')'}
   async function go(tk,sId){const tel=document.getElementById('tel').value.replace(/\s+/g,'');const r=await fetch('/api/pointer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({telephone:tel,token:tk,siteId:sId})});const d=await r.json();if(d.ok)localStorage.setItem('agent_mobile_comete',tel);const b=document.getElementById('res');b.style.display='block';b.style.background=d.ok?'#065f46':'#7f1d1d';b.innerText=d.message}</script></body></html>`);
 });
@@ -96,5 +96,6 @@ app.post('/api/reset', (req, res) => {
 require('./addon_demo')(app);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`POC Multi-sites actif sur port ${PORT}`));
+
 
 
