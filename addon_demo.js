@@ -88,9 +88,9 @@ const JOBS={
 let curJob="ssiap1",mode="pc",t=0,speaking=false;
 function renderAvatar(j,mouthOpen){
   const d=JOBS[j];
-  const dog=j==="cyno"?`<g transform="translate(122,125)"><ellipse cx="24" cy="30" rx="20" ry="12" fill="#475569"/><circle cx="38" cy="14" r="10" fill="#475569"/><polygon points="33,6 36,-4 40,6" fill="#334155"/><polygon points="41,6 45,-4 47,7" fill="#334155"/><rect x="8" y="38" width="6" height="18" fill="#334155"/><rect x="32" y="38" width="6" height="18" fill="#334155"/><line x1="0" y1="15" x2="32" y2="18" stroke="#34d399" stroke-width="2.5"/></g>`:"";
-  const mouth=mouthOpen?`<ellipse cx="80" cy="54" rx="5" ry="4" fill="#0f172a"/>`:`<line x1="75" y1="54" x2="85" y2="54" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>`;
-  document.getElementById("avatarSvg").innerHTML=`<svg viewBox="0 0 180 190" width="180" height="190">
+  const dog=j==="cyno"?'<g transform="translate(122,125)"><ellipse cx="24" cy="30" rx="20" ry="12" fill="#475569"/><circle cx="38" cy="14" r="10" fill="#475569"/><polygon points="33,6 36,-4 40,6" fill="#334155"/><polygon points="41,6 45,-4 47,7" fill="#334155"/><rect x="8" y="38" width="6" height="18" fill="#334155"/><rect x="32" y="38" width="6" height="18" fill="#334155"/><line x1="0" y1="15" x2="32" y2="18" stroke="#34d399" stroke-width="2.5"/></g>':"";
+  const mouth=mouthOpen?'<ellipse cx="80" cy="54" rx="5" ry="4" fill="#0f172a"/>':'<line x1="75" y1="54" x2="85" y2="54" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>';
+  document.getElementById("avatarSvg").innerHTML='<svg viewBox="0 0 180 190" width="180" height="190">
     <path d="M52,32 Q80,12 108,32 L114,38 L46,38 Z" fill="#0f172a"/>
     <rect x="44" y="36" width="76" height="6" rx="3" fill="${d.color}"/>
     <circle cx="80" cy="48" r="18" fill="#f1c27d"/>
@@ -101,7 +101,7 @@ function renderAvatar(j,mouthOpen){
     <rect x="40" y="124" width="80" height="9" fill="${d.stripe}" opacity="0.9"/>
     <rect x="88" y="84" width="22" height="10" rx="2" fill="#0f172a"/><text x="99" y="91" font-size="6" fill="#fff" text-anchor="middle" font-weight="bold">${j.toUpperCase()}</text>
     ${dog}
-  </svg>`;
+  </svg>';
 }
 function selectJob(j){
   curJob=j;
