@@ -92,15 +92,15 @@ function renderAvatar(j,mouthOpen){
   const mouth=mouthOpen?'<ellipse cx="80" cy="54" rx="5" ry="4" fill="#0f172a"/>':'<line x1="75" y1="54" x2="85" y2="54" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>';
   document.getElementById("avatarSvg").innerHTML='<svg viewBox="0 0 180 190" width="180" height="190">
     <path d="M52,32 Q80,12 108,32 L114,38 L46,38 Z" fill="#0f172a"/>
-    <rect x="44" y="36" width="76" height="6" rx="3" fill="${d.color}"/>
+    <rect x="44" y="36" width="76" height="6" rx="3" fill="'+d.color+'"/>
     <circle cx="80" cy="48" r="18" fill="#f1c27d"/>
     <circle cx="74" cy="45" r="2.2" fill="#0f172a"/><circle cx="86" cy="45" r="2.2" fill="#0f172a"/>
-    ${mouth}
-    <path d="M44,76 Q80,66 116,76 L124,165 L36,165 Z" fill="${d.color}"/>
-    <rect x="40" y="108" width="80" height="9" fill="${d.stripe}" opacity="0.9"/>
-    <rect x="40" y="124" width="80" height="9" fill="${d.stripe}" opacity="0.9"/>
-    <rect x="88" y="84" width="22" height="10" rx="2" fill="#0f172a"/><text x="99" y="91" font-size="6" fill="#fff" text-anchor="middle" font-weight="bold">${j.toUpperCase()}</text>
-    ${dog}
+    '+mouth+'
+    <path d="M44,76 Q80,66 116,76 L124,165 L36,165 Z" fill="'+d.color+'"/>
+    <rect x="40" y="108" width="80" height="9" fill="'+d.stripe+'" opacity="0.9"/>
+    <rect x="40" y="124" width="80" height="9" fill="'+d.stripe+'" opacity="0.9"/>
+    <rect x="88" y="84" width="22" height="10" rx="2" fill="#0f172a"/><text x="99" y="91" font-size="6" fill="#fff" text-anchor="middle" font-weight="bold">'+j.toUpperCase()+'</text>
+    '+dog+'
   </svg>';
 }
 function selectJob(j){
